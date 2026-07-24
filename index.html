@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="David Lee Wise / ROOT0 / TriPod LLC">
+<title>THE LEARNING CURVE · OCCUPATIONAL · UD0</title>
+<style>
+*{box-sizing:border-box}
+:root{--fire:#ff7a3c;--fire2:#d85f26;--amber:#e0952a;--amber2:#b0741c;--steel:#3a6079;--steel2:#2b4657;
+  --ink:#2a2620;--dim:#6f675c;--grn:#2e8b57;--panel:rgba(255,253,249,.76);--edge:rgba(216,95,38,.24);--edge2:rgba(216,95,38,.12)}
+html,body{margin:0;height:100%}
+body{background:#f4efe6;color:var(--ink);font:15px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+.desk{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:24px 16px 56px}
+.dtag{font:600 11px/1 ui-monospace,'Cascadia Code','Segoe UI Mono',monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--fire2)}
+.dtag b{color:var(--fire)}
+h1{margin:.35em 0 .1em;font-size:clamp(26px,4.6vw,42px);font-weight:800;letter-spacing:.01em;color:#241f18}
+.sub{color:var(--dim);max-width:66ch;margin:.2em 0 0}
+.drag{display:inline-block;margin-left:10px;font:700 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--amber2);border:1px solid var(--amber);border-radius:999px;padding:4px 9px;vertical-align:middle;white-space:nowrap}
+.tier{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--edge);background:var(--panel)}
+.chip.lit{color:var(--grn);border-color:rgba(46,139,87,.4)}
+.chip.amb{color:var(--amber2);border-color:rgba(176,116,28,.5)}
+.card{margin-top:20px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 14px 44px rgba(140,70,20,.13)}
+.stagewrap{padding:14px}
+#stage{width:100%;height:auto;display:block;border-radius:10px;background:rgba(255,252,246,.7);border:1px solid var(--edge2);touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 14px 14px}
+.btn{cursor:pointer;border:1px solid var(--edge);background:#fffdf8;color:var(--ink);padding:9px 14px;border-radius:10px;font:600 13px/1 'Segoe UI',system-ui;letter-spacing:.02em;transition:.15s}
+.btn:hover{border-color:var(--fire);box-shadow:0 0 14px rgba(255,122,60,.24)}
+.btn.on{background:linear-gradient(180deg,#ff8a4a,#ec6a2a);border-color:#ec6a2a;color:#fff}
+.rng{display:flex;align-items:center;gap:8px;font:600 12px ui-monospace,monospace;color:var(--dim);background:#fffdf8;border:1px solid var(--edge);border-radius:10px;padding:6px 12px}
+.rng b{color:var(--fire2);min-width:2.4em;text-align:right;display:inline-block}
+input[type=range]{accent-color:var(--fire);width:110px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--edge2);border-top:1px solid var(--edge);border-radius:0 0 16px 16px;overflow:hidden}
+.ro{background:var(--panel);padding:11px 14px}
+.ro .k{font:600 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ro .v{font:700 19px ui-monospace,monospace;margin-top:3px;color:var(--ink)}
+.ro .v.g{color:var(--grn)} .ro .v.r{color:var(--fire2)} .ro .v.a{color:var(--amber2)} .ro .v.c{color:var(--steel)}
+.honesty{margin-top:22px;display:grid;gap:10px}
+.hz{background:var(--panel);border:1px solid var(--edge);border-left-width:3px;border-radius:10px;padding:12px 15px}
+.hz.lit{border-left-color:var(--grn)} .hz.amb{border-left-color:var(--amber)}
+.hz h4{margin:0 0 4px;font:700 11px ui-monospace,monospace;letter-spacing:.16em}
+.hz.lit h4{color:var(--grn)} .hz.amb h4{color:var(--amber2)}
+.hz p{margin:0;color:#3c362d;font-size:13.5px}
+.law{margin-top:16px;text-align:center;color:var(--dim);font:italic 500 13px/1.5 Georgia,serif}
+.sig{margin-top:26px;text-align:center;color:var(--dim);font:600 11px ui-monospace,monospace;letter-spacing:.14em}
+.sig b{color:var(--ink)}
+#fail{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#2a1408;border:1px solid var(--fire);color:#ffe0cf;padding:12px;border-radius:8px;font:12px ui-monospace,monospace;white-space:pre-wrap}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="desk">
+  <div class="dtag">⚒ <b>OCCUPATIONAL</b> · the working machine · the live fire of the agents</div>
+  <h1>THE LEARNING CURVE <span class="drag">✋ DRAG · SLIDE · TAP</span></h1>
+  <p class="sub">The hundredth thing you build is faster than the first — hands learn. Every time cumulative output <b>doubles</b>, the time per unit falls by a fixed fraction. <b>Slide</b> how fast the crew learns, <b>tap</b> to build another unit, <b>drag</b> along the curve to leap ahead, and watch the cost fall.</p>
+  <div class="tier"><span class="chip lit">◆ LIT</span><span class="chip amb">▲ AMBER</span></div>
+  <div class="card">
+    <div class="stagewrap"><canvas id="stage" width="900" height="440"></canvas></div>
+    <div class="controls"><button class="btn" id="one">🔨 build one</button><button class="btn" id="ten">🔨 build ×10</button><button class="btn" id="reset">↺</button><label class="rng">learning rate <input type="range" id="lr" min="70" max="100" value="85" step="1"><b id="lrv">85</b>%</label></div>
+    <div class="readout"><div class="ro"><div class="k">units built</div><div class="v" id="roN">0</div></div><div class="ro"><div class="k">time for last unit</div><div class="v" id="roLast">—</div></div><div class="ro"><div class="k">cumulative average</div><div class="v" id="roAvg">—</div></div><div class="ro"><div class="k">total labour</div><div class="v" id="roTot">—</div></div><div class="ro"><div class="k">vs the first unit</div><div class="v" id="roDrop">—</div></div></div>
+  </div>
+  <div class="honesty">
+    <div class="hz lit"><h4>◆ LIT — verified / checkable</h4><p><b>Wright's law</b> (1936): unit time T(n) = T₁·n^b, where b = log₂(learning rate) — an 85% curve means each doubling of cumulative units cuts unit time to 85%. Slide the rate, and the exponent, the time for the nth unit, the cumulative average, and the total labour (Σ T(i)) all recompute exactly. Build units one at a time or leap along the curve by dragging; the cost per unit visibly falls with experience. Real, measured manufacturing learning-curve mathematics.</p></div>
+    <div class="hz amb"><h4>▲ AMBER — the figure</h4><p>A single smooth exponent stands in for real learning, which plateaus, resets when the line or crew changes, and mixes with automation and scale effects. The curve T₁·n^b and everything derived from it are computed exactly; that a fixed percentage holds forever is the idealisation.</p></div>
+  </div>
+  <div class="law">OCCUPATIONAL: the fire is lit and the anvil is warm — but the work does not do itself.</div>
+  <div class="sig">David Lee Wise / ROOT0 / TriPod LLC &nbsp;·&nbsp; with <b>AVAN</b></div>
+</div>
+<div id="fail"></div>
+<script>
+window.onerror=function(m,s,l,c,e){var f=document.getElementById('fail');if(f){f.style.display='block';f.textContent='⚠ '+m+' @'+l+':'+c;}};
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('bg'); if(!cv) return;
+  function fallback(){var c=cv.getContext&&cv.getContext('2d');if(!c)return;
+    function f(){var w=cv.width=innerWidth,h=cv.height=innerHeight;var g=c.createRadialGradient(w*.5,h*.42,0,w*.5,h*.42,Math.max(w,h)*.9);g.addColorStop(0,'#f7f2ea');g.addColorStop(1,'#ece4d6');c.fillStyle=g;c.fillRect(0,0,w,h);}f();addEventListener('resize',f);}
+  var gl;try{gl=cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl');}catch(e){}
+  if(!gl){fallback();return;}
+  function gear(teeth,ro,ri,rh){var pts=[],step=Math.PI*2/teeth;
+    for(var t=0;t<teeth;t++){var a=t*step;
+      pts.push([Math.cos(a)*ri,Math.sin(a)*ri]);
+      pts.push([Math.cos(a+step*0.16)*ro,Math.sin(a+step*0.16)*ro]);
+      pts.push([Math.cos(a+step*0.34)*ro,Math.sin(a+step*0.34)*ro]);
+      pts.push([Math.cos(a+step*0.5)*ri,Math.sin(a+step*0.5)*ri]);}
+    var seg=[];for(var i=0;i<pts.length;i++){var b=pts[(i+1)%pts.length];seg.push(pts[i][0],pts[i][1],b[0],b[1]);}
+    for(var i=0;i<28;i++){var a=i/28*6.283,b=(i+1)/28*6.283;seg.push(Math.cos(a)*rh,Math.sin(a)*rh,Math.cos(b)*rh,Math.sin(b)*rh);}
+    for(var k=0;k<5;k++){var a=k/5*6.283;seg.push(Math.cos(a)*rh,Math.sin(a)*rh,Math.cos(a)*ri,Math.sin(a)*ri);}
+    return seg;}
+  var gA=gear(14,1.0,0.74,0.28), gB=gear(10,0.78,0.56,0.22);
+  function buf(arr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b;}
+  var bA=buf(gA), bB=buf(gB);
+  var VS='attribute vec2 p;uniform float asp,ang,sc,offx,offy;void main(){float c=cos(ang),s=sin(ang);vec2 q=vec2(p.x*c-p.y*s,p.x*s+p.y*c);q*=sc;q.x+=offx;q.y+=offy;q.x/=asp;gl_Position=vec4(q,0.0,1.0);}';
+  var FS='precision mediump float;uniform float a;void main(){gl_FragColor=vec4(1.0,0.48,0.20,a);}';
+  function sh(ty,s){var o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o;}
+  var prog;try{prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw'link';}catch(e){fallback();return;}
+  var uAsp=gl.getUniformLocation(prog,'asp'),uAng=gl.getUniformLocation(prog,'ang'),uSc=gl.getUniformLocation(prog,'sc'),uOx=gl.getUniformLocation(prog,'offx'),uOy=gl.getUniformLocation(prog,'offy'),uA=gl.getUniformLocation(prog,'a');
+  var aLoc=gl.getAttribLocation(prog,'p');
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  function drawGear(b,n,ang,sc,ox,oy,al){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
+    gl.uniform1f(uAsp,ASP);gl.uniform1f(uAng,ang);gl.uniform1f(uSc,sc);gl.uniform1f(uOx,ox);gl.uniform1f(uOy,oy);gl.uniform1f(uA,al);gl.lineWidth(1);gl.drawArrays(gl.LINES,0,n/2);}
+  var ASP=1,t0=null;
+  function frame(tm){requestAnimationFrame(frame);if(t0===null)t0=tm;var tt=(tm-t0)*0.001;
+    var w=cv.width=innerWidth,h=cv.height=innerHeight;gl.viewport(0,0,w,h);ASP=w/h;
+    gl.clearColor(0.965,0.949,0.925,1.0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    drawGear(bA,gA.length, tt*0.32, 0.5,-0.46,-0.12, 0.16);
+    drawGear(bB,gB.length, -tt*0.45+0.3, 0.42, 0.42, 0.28, 0.13);
+    drawGear(bB,gB.length, tt*0.4-1.0, 0.3, 0.62,-0.5, 0.10);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('stage'); var ctx=cv&&cv.getContext('2d'); if(!ctx)return;
+  var DPR=Math.min(window.devicePixelRatio||1,2);
+  function size(){var w=cv.clientWidth||900;cv.width=Math.round(w*DPR);cv.height=Math.round((w*440/900)*DPR);}
+  size(); addEventListener('resize',size);
+  var env={cv:cv,ctx:ctx,DPR:DPR,W:function(){return cv.width/DPR;},H:function(){return cv.height/DPR;},
+    set:function(id,val,cls){var e=document.getElementById(id);if(e){e.textContent=val;if(cls!=null)e.className='v '+cls;}},
+    evt:function(e){var r=cv.getBoundingClientRect();var sx=(cv.width/DPR)/r.width, sy=(cv.height/DPR)/r.height;
+      var cx=(e.touches?e.touches[0].clientX:e.clientX), cy=(e.touches?e.touches[0].clientY:e.clientY);
+      return {x:(cx-r.left)*sx, y:(cy-r.top)*sy};}};
+  var t0=null, inited=false;
+  function loop(t){requestAnimationFrame(loop);if(t0===null)t0=t;env.t=(t-t0)*0.001;
+    if(!inited&&window.__INST__){inited=true;if(window.__INST__.init)window.__INST__.init(env);}
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    if(window.__INST__&&window.__INST__.draw)window.__INST__.draw(env);}
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+  function onDrag(env,pick,move){var handle=null;
+    function down(e){e.preventDefault();var p=env.evt(e);handle=pick(p);if(handle!=null)move(handle,p);}
+    function mv(e){if(handle==null)return;e.preventDefault();move(handle,env.evt(e));}
+    function up(){handle=null;}
+    env.cv.addEventListener('pointerdown',down);env.cv.addEventListener('pointermove',mv);
+    window.addEventListener('pointerup',up);env.cv.addEventListener('touchstart',down,{passive:false});env.cv.addEventListener('touchmove',mv,{passive:false});window.addEventListener('touchend',up);
+  }
+
+(function(){
+  var lr=0.85, n=0, total=0, T1=100, ENV;
+  function b(){return Math.log(lr)/Math.log(2);}
+  function unit(k){return T1*Math.pow(k,b());}
+  function rebuildTotal(){total=0;for(var i=1;i<=n;i++)total+=unit(i);}
+  function refresh(){if(!ENV)return;
+    ENV.set('roN',n+'');
+    ENV.set('roLast',n>0?unit(n).toFixed(1)+'s':'—',n>0?(unit(n)<T1*0.6?'g':'a'):'');
+    ENV.set('roAvg',n>0?(total/n).toFixed(1)+'s':'—','c');
+    ENV.set('roTot',n>0?(total/60).toFixed(1)+' min':'—','c');
+    ENV.set('roDrop',n>0?(unit(n)/T1*100).toFixed(0)+'% of unit 1':'—',n>0?(unit(n)/T1<0.6?'g':'a'):'');}
+  window.__INST__={init:function(env){ENV=env;
+    document.getElementById('one').onclick=function(){n++;total+=unit(n);refresh();};
+    document.getElementById('ten').onclick=function(){for(var k=0;k<10;k++){n++;total+=unit(n);}refresh();};
+    document.getElementById('reset').onclick=function(){n=0;total=0;refresh();};
+    document.getElementById('lr').oninput=function(){lr=(+this.value)/100;document.getElementById('lrv').textContent=this.value;rebuildTotal();refresh();};
+    onDrag(env,function(p){return 0;},function(i,p){var w=env.W();var nn=Math.round((p.x-50)/(w-90)*120);n=Math.max(0,Math.min(120,nn));rebuildTotal();refresh();});
+    refresh();},
+   draw:function(env){var c=env.ctx,w=env.W(),h=env.H();c.clearRect(0,0,w,h);
+     var x0=50,y0=h-46,pw=w-90,ph=h-90,NM=120;
+     function X(k){return x0+k/NM*pw;}function Y(t){return y0-t/T1*ph;}
+     c.strokeStyle='rgba(111,103,92,.3)';c.lineWidth=1;c.beginPath();c.moveTo(x0,y0-ph);c.lineTo(x0,y0);c.lineTo(x0+pw,y0);c.stroke();
+     // the curve
+     c.strokeStyle='#d85f26';c.lineWidth=2.5;c.beginPath();for(var k=1;k<=NM;k++){var yy=Y(unit(k));k===1?c.moveTo(X(k),yy):c.lineTo(X(k),yy);}c.stroke();
+     // fill under to current n
+     if(n>0){c.fillStyle='rgba(255,122,60,.14)';c.beginPath();c.moveTo(X(1),y0);for(var k=1;k<=n;k++)c.lineTo(X(k),Y(unit(k)));c.lineTo(X(Math.min(n,NM)),y0);c.fill();
+       var cy=Y(unit(Math.min(n,NM)));c.fillStyle='#d85f26';c.beginPath();c.arc(X(Math.min(n,NM)),cy,7,0,7);c.fill();
+       c.fillStyle='#b34d14';c.font='700 11px ui-monospace,monospace';c.textAlign='center';c.fillText('unit '+n,X(Math.min(n,NM)),cy-12);}
+     c.fillStyle='#6f675c';c.font='600 10px ui-monospace,monospace';c.textAlign='left';c.fillText('time / unit  (T₁='+T1+'s, b='+b().toFixed(3)+')',x0+4,y0-ph-6);
+     c.textAlign='center';c.fillText('cumulative units built  →  drag to scrub',x0+pw/2,y0+30);
+   }};
+})();
+</script>
+</body></html>
